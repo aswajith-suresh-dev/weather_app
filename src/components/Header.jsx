@@ -4,29 +4,29 @@ import { useEffect, useState } from "react";
 function Header({ weather, city, setCity, onSearch }) {
   const [currentTime, setCurrentTime] = useState(new Date());
   useEffect(() => {
-  const interval = setInterval(() => {
-    setCurrentTime(new Date());
-  }, 60000);
+    const interval = setInterval(() => {
+      setCurrentTime(new Date());
+    }, 60000);
 
-  return () => clearInterval(interval);
-}, []);
-const cityTime = new Date(
-  currentTime.getTime() + (weather?.timezone || 0) * 1000
-);
+    return () => clearInterval(interval);
+  }, []);
+  const cityTime = new Date(
+    currentTime.getTime() + (weather?.timezone || 0) * 1000,
+  );
 
-const date = cityTime.toLocaleDateString("en-US", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  timeZone: "UTC",
-});
+  const date = cityTime.toLocaleDateString("en-US", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
 
-const time = cityTime.toLocaleTimeString("en-US", {
-  hour: "numeric",
-  minute: "2-digit",
-  hour12: true,
-  timeZone: "UTC",
-});
+  const time = cityTime.toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+    timeZone: "UTC",
+  });
   return (
     <header className="w-full flex flex-col md:flex-row justify-between items-center gap-6 p-6 md:p-8">
       {/* Left Section */}
@@ -54,10 +54,10 @@ const time = cityTime.toLocaleTimeString("en-US", {
       {/* Right Section */}
       <div className="header-right flex items-center gap-3 w-full md:w-auto">
         {/* Search Input */}
-        <div className="bg-white border border-slate-300 rounded-xl px-4 py-3 flex-1 md:w-64 focus-within:border-orange-700 focus-within:ring-2 focus-within:ring-orange-100 transition">
+        <div className="bg-white border border-slate-300 rounded-xl px-4 py-3 flex-1 min-w-0 md:w-64 focus-within:border-orange-700 focus-within:ring-2 focus-within:ring-orange-100 transition">
           <input
             type="text"
-            placeholder="Enter city name..."
+            placeholder="Enter City"
             value={city}
             onChange={(e) => setCity(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && onSearch()}
