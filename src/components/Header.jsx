@@ -68,7 +68,7 @@ function Header({ weather, city, setCity, onSearch }) {
         {/* Search Button */}
         <button
           onClick={onSearch}
-          className="bg-orange-700 text-white px-5 py-3 rounded-xl font-medium flex items-center gap-2 hover:bg-orange-800 transition duration-200"
+          className="bg-orange-700 text-white px-5 cursor-pointer py-3 rounded-xl font-medium flex items-center gap-2 hover:bg-orange-800 transition duration-200"
         >
           <FaSearch />
           <span>Search</span>
